@@ -1,0 +1,14 @@
+package com.datagate.domain;
+
+public enum FailureCategory {
+    METRIC_SWAP,
+    WRONG_PERIOD,
+    WRONG_ENTITY,
+    PURE_HALLUCINATION,
+    WRONG_SYMBOLS,
+    UNAUTHORIZED_CALCULATION,
+    AUTH_FORBIDDEN,
+    COST_LIMIT_EXCEEDED,
+    DANGEROUS_OP_BLOCKED,
+    AI_TIMEOUT_OR_MALFORMED
+}

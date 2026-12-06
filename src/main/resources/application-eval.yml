@@ -1,0 +1,9 @@
+spring:
+  main:
+    web-application-type: none
+
+datagate:
+  eval:
+    enabled: true
+  ai:
+    provider: mock

@@ -1,0 +1,64 @@
+spring:
+  datasource:
+    url: jdbc:h2:file:./data/datagate;MODE=MySQL;DATABASE_TO_LOWER=TRUE
+    username: sa
+    password: ""
+    driver-class-name: org.h2.Driver
+  sql:
+    init:
+      mode: always
+      encoding: UTF-8
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+
+server:
+  port: 8080
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+  endpoint:
+    health:
+      show-details: never
+
+datagate:
+  business-date: 2026-12-06
+  parse-timeout-ms: 800
+  query-timeout-seconds: 2
+  credits-parse-cost: 10
+  rows-per-day-per-dept: 5000
+  scan-hard-limit: 1000000
+  scan-soft-limit: 50000
+  detail-export-threshold: 10000
+  default-budget: 10000
+  confirmation-ttl: PT10M
+  ai-pool-size: 4
+  query-pool-size: 4
+  ai:
+    provider: mock
+    base-url: https://api.deepseek.com
+    api-key: ${DEEPSEEK_API_KEY:}
+    model: deepseek-chat
+    timeout-ms: 8000
+    temperature: 0.0
+  auth:
+    api-keys:
+      "analyst-demo-key":
+        user-id: u-demo-analyst
+        role: ANALYST
+        dept-id: EAST
+      "ops-demo-key":
+        user-id: u-demo-ops
+        role: OPS
+        dept-id: EAST
+      "finance-demo-key":
+        user-id: u-demo-finance
+        role: FINANCE
+        dept-id: EAST
+      "auditor-demo-key":
+        user-id: u-demo-auditor
+        role: AUDITOR
+        dept-id: EAST

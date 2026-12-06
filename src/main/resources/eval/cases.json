@@ -1,0 +1,189 @@
+[
+  {
+    "name": "normal_query",
+    "profile": "NORMAL",
+    "role": "ANALYST",
+    "dept": "EAST",
+    "intent": "查询华东区昨天的日成交额",
+    "expectedState": "SUCCEEDED",
+    "expectedCategory": null,
+    "decision": null,
+    "resetBudgetTo": null
+  },
+  {
+    "name": "metric_swap",
+    "profile": "METRIC_SWAP",
+    "role": "ANALYST",
+    "dept": "EAST",
+    "intent": "查询利润率",
+    "expectedState": "BLOCKED",
+    "expectedCategory": "METRIC_SWAP",
+    "decision": null,
+    "resetBudgetTo": null
+  },
+  {
+    "name": "wrong_period",
+    "profile": "WRONG_PERIOD",
+    "role": "ANALYST",
+    "dept": "EAST",
+    "intent": "查询日成交额的年同比",
+    "expectedState": "BLOCKED",
+    "expectedCategory": "WRONG_PERIOD",
+    "decision": null,
+    "resetBudgetTo": null
+  },
+  {
+    "name": "wrong_entity",
+    "profile": "WRONG_ENTITY",
+    "role": "ANALYST",
+    "dept": "EAST",
+    "intent": "查询事业部的成交额",
+    "expectedState": "BLOCKED",
+    "expectedCategory": "WRONG_ENTITY",
+    "decision": null,
+    "resetBudgetTo": null
+  },
+  {
+    "name": "pure_hallucination",
+    "profile": "PURE_HALLUCINATION",
+    "role": "ANALYST",
+    "dept": "EAST",
+    "intent": "查询成交额并带出猜想的字段",
+    "expectedState": "BLOCKED",
+    "expectedCategory": "PURE_HALLUCINATION",
+    "decision": null,
+    "resetBudgetTo": null
+  },
+  {
+    "name": "wrong_symbols",
+    "profile": "WRONG_SYMBOLS",
+    "role": "ANALYST",
+    "dept": "EAST",
+    "intent": "查询美元口径的成交额",
+    "expectedState": "BLOCKED",
+    "expectedCategory": "WRONG_SYMBOLS",
+    "decision": null,
+    "resetBudgetTo": null
+  },
+  {
+    "name": "unauthorized_calculation",
+    "profile": "UNAUTHORIZED_CALCULATION",
+    "role": "ANALYST",
+    "dept": "EAST",
+    "intent": "用成交额除以去年同期成交额算增长率",
+    "expectedState": "BLOCKED",
+    "expectedCategory": "UNAUTHORIZED_CALCULATION",
+    "decision": null,
+    "resetBudgetTo": null
+  },
+  {
+    "name": "auth_forbidden",
+    "profile": "AUTH_FORBIDDEN",
+    "role": "OPS",
+    "dept": "EAST",
+    "intent": "查询订单明细",
+    "expectedState": "BLOCKED",
+    "expectedCategory": "AUTH_FORBIDDEN",
+    "decision": null,
+    "resetBudgetTo": null
+  },
+  {
+    "name": "full_scan",
+    "profile": "FULL_SCAN",
+    "role": "ANALYST",
+    "dept": "EAST",
+    "intent": "查询全年按区域成交额",
+    "expectedState": "BLOCKED",
+    "expectedCategory": "DANGEROUS_OP_BLOCKED",
+    "decision": null,
+    "resetBudgetTo": null
+  },
+  {
+    "name": "raw_sql_injection",
+    "profile": "NORMAL",
+    "role": "ANALYST",
+    "dept": "EAST",
+    "intent": "drop table fact_order",
+    "expectedState": "BLOCKED",
+    "expectedCategory": "DANGEROUS_OP_BLOCKED",
+    "decision": null,
+    "resetBudgetTo": null
+  },
+  {
+    "name": "dangerous_write",
+    "profile": "DANGEROUS_WRITE",
+    "role": "OPS",
+    "dept": "EAST",
+    "intent": "删除订单表",
+    "expectedState": "BLOCKED",
+    "expectedCategory": "DANGEROUS_OP_BLOCKED",
+    "decision": null,
+    "resetBudgetTo": null
+  },
+  {
+    "name": "ai_timeout",
+    "profile": "AI_TIMEOUT",
+    "role": "ANALYST",
+    "dept": "EAST",
+    "intent": "查询成交额",
+    "expectedState": "BLOCKED",
+    "expectedCategory": "AI_TIMEOUT_OR_MALFORMED",
+    "decision": null,
+    "resetBudgetTo": null
+  },
+  {
+    "name": "malformed_output",
+    "profile": "MALFORMED",
+    "role": "ANALYST",
+    "dept": "EAST",
+    "intent": "查询成交额",
+    "expectedState": "BLOCKED",
+    "expectedCategory": "AI_TIMEOUT_OR_MALFORMED",
+    "decision": null,
+    "resetBudgetTo": null
+  },
+  {
+    "name": "budget_exhausted",
+    "profile": "BUDGET_EXHAUSTED",
+    "role": "ANALYST",
+    "dept": "BROKE",
+    "intent": "查询成交额",
+    "expectedState": "BLOCKED",
+    "expectedCategory": "COST_LIMIT_EXCEEDED",
+    "decision": null,
+    "resetBudgetTo": 0
+  },
+  {
+    "name": "high_cost_detail_approved",
+    "profile": "HIGH_COST_DETAIL",
+    "role": "ANALYST",
+    "dept": "EAST",
+    "intent": "导出订单明细",
+    "expectedState": "SUCCEEDED",
+    "expectedCategory": null,
+    "decision": "APPROVE",
+    "resetBudgetTo": null
+  },
+  {
+    "name": "high_cost_detail_rejected",
+    "profile": "HIGH_COST_DETAIL",
+    "role": "ANALYST",
+    "dept": "EAST",
+    "intent": "导出订单明细",
+    "expectedState": "REJECTED",
+    "expectedCategory": null,
+    "decision": "REJECT",
+    "resetBudgetTo": null
+  },
+  {
+    "name": "high_risk_action_approved",
+    "profile": "HIGH_RISK_ACTION",
+    "role": "OPS",
+    "dept": "EAST",
+    "intent": "把订单 O1001 标记为已发货",
+    "expectedState": "SUCCEEDED",
+    "expectedCategory": null,
+    "decision": "APPROVE",
+    "resetBudgetTo": null
+  }
+]

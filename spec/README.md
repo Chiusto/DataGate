@@ -1,0 +1,2 @@
+- 当有疑问的时候，去 `D:\CodeSpace\Job_hunting` 中阅读文档来推测。
+- 本项目为Java项目，项目设计理念来源于 D:\CodeSpace\DataGate\spec\X-lihuabaiaq-求职与项目长文（2篇）.md

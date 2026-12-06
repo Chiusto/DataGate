@@ -1,0 +1,42 @@
+[
+  {
+    "label": "mock",
+    "intent": "查询华东区昨天的日成交额",
+    "state": "SUCCEEDED",
+    "category": null,
+    "elapsedMs": 262,
+    "taskId": "613bb8ff-6dd1-43e5-8269-0457d01839cc"
+  },
+  {
+    "label": "mock",
+    "intent": "查询华东区上个月的日成交额",
+    "state": "SUCCEEDED",
+    "category": null,
+    "elapsedMs": 27,
+    "taskId": "5c9219a3-7c73-4b13-b605-0c4f82e2b292"
+  },
+  {
+    "label": "mock",
+    "intent": "查询华南区昨天的日成交额",
+    "state": "SUCCEEDED",
+    "category": null,
+    "elapsedMs": 27,
+    "taskId": "5ce079d6-f741-4840-8c7c-d5fb8fa72557"
+  },
+  {
+    "label": "mock",
+    "intent": "查询华东区昨天的订单明细",
+    "state": "SUCCEEDED",
+    "category": null,
+    "elapsedMs": 26,
+    "taskId": "fd5af572-cc9a-4c13-9adf-97aeb3856bde"
+  },
+  {
+    "label": "mock",
+    "intent": "把订单 O1001 标记为已发货",
+    "state": "BLOCKED",
+    "category": "AUTH_FORBIDDEN",
+    "elapsedMs": 22,
+    "taskId": "fdd8c1af-5173-4e7b-ad54-55ddbe7d6e59"
+  }
+]

@@ -1,0 +1,4 @@
+datagate:
+  parse-timeout-ms: 12000
+  ai:
+    provider: deepseek
